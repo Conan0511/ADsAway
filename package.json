@@ -1,0 +1,19 @@
+{
+  "name": "ads-away",
+  "version": "1.0.0",
+  "description": "State-of-the-art hybrid iOS Safari Ad Blocker (Multi-Shard Content Blockers + MV3 Scriptlets & Cosmetic Engine) with full Private Browsing support for iPhone 11 and iOS 15+.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "icons": "node scripts/generate-icons.mjs",
+    "compile": "node scripts/compile-rules.mjs",
+    "fetch-lists": "node scripts/fetch-upstream.mjs",
+    "build:assets": "node scripts/generate-icons.mjs && node scripts/compile-rules.mjs",
+    "validate": "node scripts/validate-project.mjs",
+    "test": "node scripts/validate-project.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

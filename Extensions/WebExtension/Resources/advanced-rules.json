@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-02T16:49:07.083Z",
+  "trackingParams": [
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_term",
+    "utm_content",
+    "utm_id",
+    "utm_reader",
+    "utm_name",
+    "fbclid",
+    "gclid",
+    "gbraid",
+    "wbraid",
+    "dclid",
+    "msclkid",
+    "yclid",
+    "mc_cid",
+    "mc_eid",
+    "igshid",
+    "igsh",
+    "_hsenc",
+    "_hsmi",
+    "hsCtaTracking",
+    "vero_id",
+    "oly_anon_id",
+    "oly_enc_id",
+    "mkt_tok",
+    "si",
+    "spm",
+    "ref_src",
+    "ref_url"
+  ],
+  "scriptlets": [
+    {
+      "domains": [
+        "youtube.com"
+      ],
+      "name": "youtube-ad-skip",
+      "args": []
+    },
+    {
+      "domains": [
+        "m.youtube.com"
+      ],
+      "name": "youtube-ad-skip",
+      "args": []
+    },
+    {
+      "domains": [
+        "*"
+      ],
+      "name": "defuse-anti-adblock",
+      "args": []
+    },
+    {
+      "domains": [
+        "*"
+      ],
+      "name": "block-popunders",
+      "args": []
+    }
+  ],
+  "procedural": [
+    {
+      "domains": [
+        "*"
+      ],
+      "selector": ":has-text(/^(Sponsored|Advertisement|Promoted by Taboola|Recommended by Outbrain)$/)"
+    }
+  ]
+}

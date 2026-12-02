@@ -1,0 +1,10 @@
+[
+  {
+    "trigger": {
+      "url-filter": "^https?://([a-z0-9-]+\\.)*adsaway-placeholder\\.invalid([/:?&]|$)"
+    },
+    "action": {
+      "type": "block"
+    }
+  }
+]

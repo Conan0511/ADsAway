@@ -1,0 +1,26 @@
+# Xcode & iOS build outputs
+*.xcodeproj/
+!ADsAway.xcodeproj/xcshareddata/
+*.xcworkspace/
+DerivedData/
+build/
+Payload/
+*.ipa
+*.xcarchive
+*.dSYM.zip
+*.dSYM
+*.mobileprovision
+*.p12
+*.cer
+.DS_Store
+
+# SwiftPM
+.build/
+.swiftpm/
+Package.resolved
+
+# Node & temporary filter cache
+node_modules/
+.cache/
+filters/upstream/
+*.log

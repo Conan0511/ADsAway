@@ -1,0 +1,139 @@
+name: ADsAway
+options:
+  bundleIdPrefix: com.conan0511
+  deploymentTarget:
+    iOS: "15.0"
+  xcodeVersion: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+    SUPPORTS_MACCATALYST: NO
+    GENERATE_INFOPLIST_FILE: NO
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  ADsAway:
+    type: application
+    platform: iOS
+    sources:
+      - path: ADsAwayApp
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_NAME: ADsAway
+        PRODUCT_BUNDLE_IDENTIFIER: com.conan0511.ADsAway
+        INFOPLIST_FILE: ADsAwayApp/Info.plist
+        CODE_SIGN_ENTITLEMENTS: ADsAwayApp/ADsAwayApp.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    dependencies:
+      - target: ADsAwayBlockerCore
+        embed: true
+      - target: ADsAwayBlockerPrivacy
+        embed: true
+      - target: ADsAwayBlockerCustom
+        embed: true
+      - target: ADsAwayWebExtension
+        embed: true
+
+  ADsAwayBlockerCore:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extensions/BlockerCore/ContentBlockerRequestHandler.swift
+      - path: Extensions/BlockerCore/blockerList.json
+        buildPhase: resources
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_NAME: ADsAwayBlockerCore
+        PRODUCT_BUNDLE_IDENTIFIER: com.conan0511.ADsAway.BlockerCore
+        INFOPLIST_FILE: Extensions/BlockerCore/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Extensions/BlockerCore/BlockerCore.entitlements
+        SKIP_INSTALL: YES
+
+  ADsAwayBlockerPrivacy:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extensions/BlockerPrivacy/ContentBlockerRequestHandler.swift
+      - path: Extensions/BlockerPrivacy/blockerList.json
+        buildPhase: resources
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_NAME: ADsAwayBlockerPrivacy
+        PRODUCT_BUNDLE_IDENTIFIER: com.conan0511.ADsAway.BlockerPrivacy
+        INFOPLIST_FILE: Extensions/BlockerPrivacy/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Extensions/BlockerPrivacy/BlockerPrivacy.entitlements
+        SKIP_INSTALL: YES
+
+  ADsAwayBlockerCustom:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extensions/BlockerCustom/ContentBlockerRequestHandler.swift
+      - path: Extensions/BlockerCustom/blockerList.json
+        buildPhase: resources
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_NAME: ADsAwayBlockerCustom
+        PRODUCT_BUNDLE_IDENTIFIER: com.conan0511.ADsAway.BlockerCustom
+        INFOPLIST_FILE: Extensions/BlockerCustom/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Extensions/BlockerCustom/BlockerCustom.entitlements
+        SKIP_INSTALL: YES
+
+  ADsAwayWebExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extensions/WebExtension/SafariWebExtensionHandler.swift
+      - path: Shared
+      - path: Extensions/WebExtension/Resources/manifest.json
+        buildPhase: resources
+      - path: Extensions/WebExtension/Resources/background.js
+        buildPhase: resources
+      - path: Extensions/WebExtension/Resources/content.js
+        buildPhase: resources
+      - path: Extensions/WebExtension/Resources/scriptlets-main.js
+        buildPhase: resources
+      - path: Extensions/WebExtension/Resources/advanced-rules.json
+        buildPhase: resources
+      - path: Extensions/WebExtension/Resources/popup.html
+        buildPhase: resources
+      - path: Extensions/WebExtension/Resources/popup.css
+        buildPhase: resources
+      - path: Extensions/WebExtension/Resources/popup.js
+        buildPhase: resources
+      - path: Extensions/WebExtension/Resources/images
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_NAME: ADsAwayWebExtension
+        PRODUCT_BUNDLE_IDENTIFIER: com.conan0511.ADsAway.WebExtension
+        INFOPLIST_FILE: Extensions/WebExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Extensions/WebExtension/WebExtension.entitlements
+        SKIP_INSTALL: YES
+
+schemes:
+  ADsAway:
+    build:
+      targets:
+        ADsAway: all
+        ADsAwayBlockerCore: all
+        ADsAwayBlockerPrivacy: all
+        ADsAwayBlockerCustom: all
+        ADsAwayWebExtension: all
+    run:
+      config: Debug
+    archive:
+      config: Release

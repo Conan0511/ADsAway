@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerURL</key>
+				<string>https://dns.adguard-dns.com/dns-query</string>
+			</dict>
+			<key>OnDemandRules</key>
+			<array>
+				<dict>
+					<key>Action</key>
+					<string>Connect</string>
+				</dict>
+			</array>
+			<key>PayloadDescription</key>
+			<string>Configures system-wide Encrypted DNS-over-HTTPS (AdGuard DNS) to block ad and tracker domains inside native iOS apps.</string>
+			<key>PayloadDisplayName</key>
+			<string>ADsAway Encrypted DNS (DoH)</string>
+			<key>PayloadIdentifier</key>
+			<string>com.conan0511.ADsAway.dns.doh</string>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadUUID</key>
+			<string>8F3B5F32-7B9E-4C1D-8B6A-512B4A1E9C01</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Optional companion profile for ADsAway: blocks ad &amp; tracker domains system-wide across iOS apps using Encrypted DNS-over-HTTPS. Note: Safari Private Browsing uses ADsAway Safari Extensions directly even when iCloud+ Private Relay is active.</string>
+	<key>PayloadDisplayName</key>
+	<string>ADsAway System-Wide Encrypted DNS</string>
+	<key>PayloadIdentifier</key>
+	<string>com.conan0511.ADsAway.dns</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>A4D1C720-2E64-4821-9D33-7B5F9F8A4D02</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>

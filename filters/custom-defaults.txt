@@ -1,0 +1,9 @@
+! Title: ADsAway Custom Rules & Allowlist
+! Description: Add your own Adblock Plus / AdGuard / CSS rules here or via the ADsAway iOS app.
+! Examples:
+!   ||annoying-tracker.example^
+!   example.com##.annoying-banner
+!   @@||trusted-site.example^$document
+
+! Placeholder domain so Safari always compiles this shard cleanly when empty
+||adsaway-placeholder.invalid^

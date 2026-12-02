@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ADsAway Shield</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="card">
+    <header class="header">
+      <div class="brand">
+        <img src="images/icon-48.png" alt="ADsAway" class="logo" />
+        <div>
+          <h1>ADsAway</h1>
+          <p id="host-label" class="host">Loading site…</p>
+        </div>
+      </div>
+      <span id="private-badge" class="badge badge-private hidden">Private Safari</span>
+    </header>
+
+    <section class="shield-banner" id="shield-banner">
+      <div class="shield-status">
+        <span class="dot" id="status-dot"></span>
+        <div>
+          <strong id="status-title">Protection Active</strong>
+          <p id="status-subtitle">3 Safari Content Blockers + MV3 Scriptlets</p>
+        </div>
+      </div>
+      <button id="toggle-btn" class="btn-primary" type="button">Pause Site</button>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat">
+        <span class="stat-value" id="blocked-page">0</span>
+        <span class="stat-label">Advanced Blocks</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="params-stripped">0</span>
+        <span class="stat-label">Trackers Stripped</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="total-blocked">—</span>
+        <span class="stat-label" id="total-label">Lifetime Saved</span>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="zapper-btn" class="btn-secondary" type="button">
+        ⚡ Zap Annoying Element on Page
+      </button>
+    </section>
+
+    <footer class="footer" id="privacy-note">
+      Zero-leak privacy: Private Browsing data is never written to storage.
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

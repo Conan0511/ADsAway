@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "description": "Upstream state-of-the-art filter list subscriptions used by ADsAway (inspired by wBlock, AdGuard, uBlock Origin Lite, and HaGeZi).",
+  "shards": {
+    "core": {
+      "name": "Ads & Annoyances",
+      "maxRules": 150000,
+      "outputPath": "Extensions/BlockerCore/blockerList.json"
+    },
+    "privacy": {
+      "name": "Privacy, Trackers & Security",
+      "maxRules": 150000,
+      "outputPath": "Extensions/BlockerPrivacy/blockerList.json"
+    },
+    "custom": {
+      "name": "Custom Rules & Allowlist",
+      "maxRules": 150000,
+      "outputPath": "Extensions/BlockerCustom/blockerList.json"
+    }
+  },
+  "lists": [
+    {
+      "id": "adguard-base",
+      "name": "AdGuard Base Filter",
+      "category": "ads",
+      "shard": "core",
+      "enabledByDefault": true,
+      "url": "https://filters.adtidy.org/extension/safari/filters/2_optimized.txt",
+      "description": "Comprehensive ad blocking rules optimized for Safari Content Blockers."
+    },
+    {
+      "id": "adguard-mobile",
+      "name": "AdGuard Mobile Ads",
+      "category": "ads",
+      "shard": "core",
+      "enabledByDefault": true,
+      "url": "https://filters.adtidy.org/extension/safari/filters/11_optimized.txt",
+      "description": "Blocks mobile-specific banners, sticky overlays, and ad networks on iOS Safari."
+    },
+    {
+      "id": "easylist",
+      "name": "EasyList",
+      "category": "ads",
+      "shard": "core",
+      "enabledByDefault": true,
+      "url": "https://easylist.to/easylist/easylist.txt",
+      "description": "Primary community filter list removing ads, banners, and frames."
+    },
+    {
+      "id": "ublock-filters",
+      "name": "uBlock Origin Filters",
+      "category": "ads",
+      "shard": "core",
+      "enabledByDefault": true,
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters.txt",
+      "description": "State-of-the-art uBlock Origin ad & anti-adblock rules."
+    },
+    {
+      "id": "adguard-annoyances",
+      "name": "AdGuard Annoyances & Cookie Notices",
+      "category": "annoyances",
+      "shard": "core",
+      "enabledByDefault": true,
+      "url": "https://filters.adtidy.org/extension/safari/filters/14_optimized.txt",
+      "description": "Hides cookie consent walls, popups, mobile app prompts, and newsletter overlays."
+    },
+    {
+      "id": "adguard-tracking",
+      "name": "AdGuard Tracking Protection",
+      "category": "privacy",
+      "shard": "privacy",
+      "enabledByDefault": true,
+      "url": "https://filters.adtidy.org/extension/safari/filters/3_optimized.txt",
+      "description": "Blocks analytics scripts, tracking pixels, and fingerprinting endpoints."
+    },
+    {
+      "id": "easyprivacy",
+      "name": "EasyPrivacy",
+      "category": "privacy",
+      "shard": "privacy",
+      "enabledByDefault": true,
+      "url": "https://easylist.to/easylist/easyprivacy.txt",
+      "description": "Community privacy list targeting web trackers and telemetry beacons."
+    },
+    {
+      "id": "ublock-privacy",
+      "name": "uBlock Origin Privacy",
+      "category": "privacy",
+      "shard": "privacy",
+      "enabledByDefault": true,
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/privacy.txt",
+      "description": "uBlock Origin privacy protection and tracking defense."
+    },
+    {
+      "id": "hagezi-tif",
+      "name": "HaGeZi Threat Intelligence Feeds (Mini)",
+      "category": "security",
+      "shard": "privacy",
+      "enabledByDefault": true,
+      "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif.mini.txt",
+      "description": "Blocks malware, phishing, scam, cryptojacking, and malicious adware domains."
+    },
+    {
+      "id": "ublock-badware",
+      "name": "uBlock Origin Badware Risks",
+      "category": "security",
+      "shard": "privacy",
+      "enabledByDefault": true,
+      "url": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/badware.txt",
+      "description": "Protects against malicious redirects and deceptive download traps."
+    }
+  ]
+}
